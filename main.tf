@@ -13,7 +13,7 @@ provider "aws" {
 
 
 module "dev-bucket" {
-  source      = "./modules/buckets"
+  source      ="./modules/buckets"
   bucket_name = "dev-buk-24-12-26"
 }
 
