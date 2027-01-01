@@ -1,0 +1,27 @@
+name : Terraform pipeline
+on : 
+ push :
+  branches:
+   - main
+ workflow_dispatch:
+jobs :
+  terraform_job :
+   runs-on : ubuntu-latest
+   steps :
+      - name : check out the repo
+        uses : actions/checkout@v4
+      - name : print msg
+        run : echo "checking code "
+
+      - name : terraform_install
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+      - name : intialise 
+        run : terraform init
+      - name : format check
+        run : terraform fmt
+      - name : validate the syntax 
+        run : terraform validate
+      - name : terraform plan
+        run : terraform plan 
