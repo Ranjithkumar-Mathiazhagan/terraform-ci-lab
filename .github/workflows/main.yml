@@ -14,9 +14,14 @@ jobs :
         run : echo "checking code "
 
       - name : terraform_install
-        uses: hashicorp/setup-terraform@v4
+        uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.17.3"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::430013477823:role/github-terraform-plan
+          aws-region: eu-north-1
+        
       - name : intialise 
         run : terraform init
       - name : format check
