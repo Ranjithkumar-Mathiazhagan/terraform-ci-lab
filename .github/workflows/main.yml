@@ -1,32 +1,25 @@
-name : Terraform pipeline
-on : 
- push :
-  branches:
-   - main
- workflow_dispatch:
-jobs :
-  terraform_job :
-   runs-on : ubuntu-latest
-   steps :
-      - name : check out the repo
-        uses : actions/checkout@v4
-      - name : print msg
-        run : echo "checking code "
+name: terraform-pipeline
 
-      - name : terraform_install
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "1.17.3"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform_job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::430013477823:role/github-terraform-plan
           aws-region: eu-north-1
-        
-      - name : intialise 
-        run : terraform init
-      - name : format check
-        run : terraform fmt
-      - name : validate the syntax 
-        run : terraform validate
-      - name : terraform plan
-        run : terraform plan 
+      - run: terraform fmt -check -recursive
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform plan -no-color
